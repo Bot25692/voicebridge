@@ -1,0 +1,31 @@
+# OPTIONAL paid Render Blueprint. Review price before creating this service.
+# Sandbox only; never add real credentials to this repository.
+services:
+  - type: web
+    name: voicebridge-backend
+    runtime: node
+    region: singapore
+    plan: starter
+    numInstances: 1
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 30
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: ENABLE_LIVE_CALLS
+        value: "false"
+      - key: DATABASE_DIR
+        value: /var/data
+      - key: DASHBOARD_TOKEN
+        generateValue: true
+    disk:
+      name: voicebridge-data
+      mountPath: /var/data
+      sizeGB: 1
